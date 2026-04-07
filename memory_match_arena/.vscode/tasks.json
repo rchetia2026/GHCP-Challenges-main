@@ -1,0 +1,133 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🎮 Run Game",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "main.py"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🧪 Run Tests",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "pytest",
+        "tests/test_game_logic.py",
+        "-v"
+      ],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🎯 Run GameFlow Test",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "test_gameplay.py"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "📦 Install Dependencies",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.txt"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🖥️ Run Desktop App (4×4)",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "main_desktop.py",
+        "4"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🖥️ Run Desktop App (6×6)",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "main_desktop.py",
+        "6"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🖥️ Run Desktop App (8×8)",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "main_desktop.py",
+        "8"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "📦 Install Web Dependencies",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements_web.txt"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "🌐 Run Web App (Flask)",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "main_web.py"
+      ],
+      "isBackground": false,
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ]
+}

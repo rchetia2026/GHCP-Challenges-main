@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Memory Match Arena - Home{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="welcome-card">
+        <h2>Welcome to Memory Match Arena!</h2>
+        <p>Choose a grid size and test your memory. Find all matching pairs to win!</p>
+        
+        <div class="grid-selector">
+            <h3>Select Grid Size</h3>
+            <div class="button-group">
+                <a href="/game/4" class="btn btn-primary">
+                    <span class="grid-icon">📋</span>
+                    <span class="grid-text">4×4 Grid<br><small>8 pairs</small></span>
+                </a>
+                <a href="/game/6" class="btn btn-primary">
+                    <span class="grid-icon">📋</span>
+                    <span class="grid-text">6×6 Grid<br><small>18 pairs</small></span>
+                </a>
+                <a href="/game/8" class="btn btn-primary">
+                    <span class="grid-icon">📋</span>
+                    <span class="grid-text">8×8 Grid<br><small>32 pairs</small></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h3>Features</h3>
+            <ul>
+                <li>✅ Match all pairs to win</li>
+                <li>✅ Track your moves</li>
+                <li>✅ Multiple difficulty levels</li>
+                <li>✅ Responsive design</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}

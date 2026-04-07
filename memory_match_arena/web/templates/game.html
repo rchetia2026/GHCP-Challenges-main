@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Memory Match Arena - Game{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <div class="toolbar">
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Pairs:</span>
+                <span class="stat-value" id="pairs-matched">0</span>/<span id="total-pairs">8</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Moves:</span>
+                <span class="stat-value" id="move-count">0</span>
+            </div>
+        </div>
+        <div class="controls">
+            <button class="btn btn-small" id="reset-btn">Reset</button>
+            <button class="btn btn-small" id="new-game-btn">New Game</button>
+        </div>
+    </div>
+
+    <div class="game-board" id="game-board">
+        <!-- Game cards will be inserted here by JavaScript -->
+    </div>
+
+    <!-- Win Dialog -->
+    <div class="modal" id="win-modal" style="display: none;">
+        <div class="modal-content">
+            <h2>🎉 Congratulations! 🎉</h2>
+            <p>You've matched all pairs!</p>
+            <div class="win-stats">
+                <p><strong>Moves:</strong> <span id="win-moves">0</span></p>
+                <p><strong>Grid Size:</strong> <span id="win-grid">4×4</span></p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="play-again-btn">Play Again</button>
+                <a href="/" class="btn btn-secondary">Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for modal -->
+    <div class="modal-overlay" id="modal-overlay" style="display: none;"></div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+<script>
+    // Initialize game on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const gridSize = {{ grid_size }};
+        const gameController = new GameController(gridSize);
+        gameController.initialize();
+
+        // Event listeners
+        document.getElementById('reset-btn').addEventListener('click', () => gameController.reset());
+        document.getElementById('new-game-btn').addEventListener('click', () => gameController.showGameSizeSelector());
+        document.getElementById('play-again-btn').addEventListener('click', () => gameController.reset());
+    });
+</script>
+{% endblock %}

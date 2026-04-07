@@ -1,0 +1,221 @@
+/* Game Board Styles */
+.game-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #666;
+}
+
+.stat-value {
+    color: #667eea;
+    font-size: 24px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* Game Board Grid */
+.game-board {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+/* Grid sizes */
+.game-board.grid-4 {
+    grid-template-columns: repeat(4, 100px);
+}
+
+.game-board.grid-6 {
+    grid-template-columns: repeat(6, 80px);
+}
+
+.game-board.grid-8 {
+    grid-template-columns: repeat(8, 70px);
+}
+
+/* Card Button */
+.card-btn {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+    color: #333;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+.card-btn:hover:not(:disabled) {
+    background-color: #d0d0d0;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* Card States */
+.card-btn.hidden {
+    background-color: #e0e0e0;
+    color: #999;
+}
+
+.card-btn.flipped {
+    background-color: #f0f0f0;
+    color: #333;
+    border-color: #999;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-btn.matched {
+    background-color: #c8e6c9;
+    color: #90a955;
+    border-color: #4caf50;
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.card-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Animations */
+.card-btn.flip {
+    animation: cardFlip 0.3s ease;
+}
+
+@keyframes cardFlip {
+    0% {
+        transform: rotateY(0deg);
+    }
+    50% {
+        transform: rotateY(90deg);
+    }
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+.card-btn.match {
+    animation: cardMatch 0.4s ease;
+}
+
+@keyframes cardMatch {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .stats {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .game-board.grid-4 {
+        grid-template-columns: repeat(4, 70px);
+    }
+
+    .game-board.grid-6 {
+        grid-template-columns: repeat(6, 60px);
+    }
+
+    .game-board.grid-8 {
+        grid-template-columns: repeat(8, 50px);
+    }
+
+    .card-btn {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board.grid-4 {
+        grid-template-columns: repeat(4, 50px);
+    }
+
+    .game-board.grid-6 {
+        grid-template-columns: repeat(6, 45px);
+    }
+
+    .game-board.grid-8 {
+        grid-template-columns: repeat(8, 35px);
+    }
+
+    .card-btn {
+        font-size: 24px;
+    }
+
+    .stat-item {
+        font-size: 14px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+    .btn-small {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}

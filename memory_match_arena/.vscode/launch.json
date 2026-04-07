@@ -1,0 +1,111 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🎮 Play Memory Match",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🧪 Run Unit Tests",
+      "type": "python",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests/test_game_logic.py",
+        "-v"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🎯 Run Game Flow Test",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/test_gameplay.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🔍 Debug Main Game",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🖥️ Desktop App (4×4)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_desktop.py",
+      "args": ["4"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🖥️ Desktop App (6×6)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_desktop.py",
+      "args": ["6"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🖥️ Desktop App (8×8)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_desktop.py",
+      "args": ["8"],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🔍 Debug Desktop App",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_desktop.py",
+      "args": ["4"],
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "🌐 Web App (Flask)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_web.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "FLASK_APP": "main_web.py",
+        "FLASK_ENV": "development"
+      }
+    },
+    {
+      "name": "🔍 Debug Web App",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_web.py",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "FLASK_APP": "main_web.py",
+        "FLASK_ENV": "development"
+      }
+    }
+  ]
+}
