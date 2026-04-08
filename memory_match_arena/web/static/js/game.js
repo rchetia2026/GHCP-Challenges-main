@@ -9,6 +9,8 @@ class GameController {
         this.isProcessing = false;
         this.boardElement = document.getElementById('game-board');
         this.flippedCards = new Set(); // Track which cards are currently flipped
+        this.timerInterval = null;
+        this.timerSeconds = 0;
     }
 
     /**
@@ -21,6 +23,7 @@ class GameController {
             this.gameState = state;
             this.renderBoard();
             this.updateStats();
+            this._startTimer();
         } catch (error) {
             showNotification('Failed to initialize game', 'error');
             console.error(error);
@@ -153,6 +156,7 @@ class GameController {
 
                 // Check for game win
                 if (this.gameState.game_won) {
+                    this._stopTimer();
                     await delay(500);
                     this.showWinDialog();
                 }
@@ -183,9 +187,14 @@ class GameController {
         const button = document.getElementById(`card-${row}-${col}`);
         if (!button) return;
 
+        // Set structural class and content first, then overlay animation class
         button.className = `card-btn ${status}`;
         button.textContent = getSymbolDisplay(symbol);
         button.disabled = status === 'matched';
+
+        const animClass = (status === 'matched') ? 'match' : 'flip';
+        button.classList.add(animClass);
+        button.addEventListener('animationend', () => button.classList.remove(animClass), { once: true });
     }
 
     /**
@@ -196,6 +205,35 @@ class GameController {
         document.getElementById('pairs-matched').textContent = this.gameState.matched_pairs;
         document.getElementById('total-pairs').textContent = this.gameState.total_pairs;
         document.getElementById('move-count').textContent = this.gameState.move_count;
+
+        // Progress bar
+        const fill = document.getElementById('progress-fill');
+        if (fill && this.gameState.total_pairs > 0) {
+            fill.style.width = `${(this.gameState.matched_pairs / this.gameState.total_pairs) * 100}%`;
+        }
+    }
+
+    /**
+     * Start (or restart) the elapsed-time ticker
+     */
+    _startTimer() {
+        this.timerSeconds = 0;
+        clearInterval(this.timerInterval);
+        this.timerInterval = setInterval(() => {
+            this.timerSeconds++;
+            const mins = String(Math.floor(this.timerSeconds / 60)).padStart(2, '0');
+            const secs = String(this.timerSeconds % 60).padStart(2, '0');
+            const el = document.getElementById('elapsed-timer');
+            if (el) el.textContent = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    /**
+     * Stop the elapsed-time ticker
+     */
+    _stopTimer() {
+        clearInterval(this.timerInterval);
+        this.timerInterval = null;
     }
 
     /**
@@ -204,6 +242,23 @@ class GameController {
     showWinDialog() {
         document.getElementById('win-moves').textContent = this.gameState.move_count;
         document.getElementById('win-grid').textContent = `${this.gameState.grid_size}×${this.gameState.grid_size}`;
+
+        // Elapsed time
+        const mins = String(Math.floor(this.timerSeconds / 60)).padStart(2, '0');
+        const secs = String(this.timerSeconds % 60).padStart(2, '0');
+        const timeEl = document.getElementById('win-time');
+        if (timeEl) timeEl.textContent = `${mins}:${secs}`;
+
+        // Efficiency rating
+        const moveCount = this.gameState.move_count;
+        const effEl = document.getElementById('win-efficiency');
+        if (effEl && moveCount > 0) {
+            const efficiency = (this.gameState.total_pairs / moveCount) * 100;
+            const rating = efficiency >= 80 ? 'Excellent' :
+                           efficiency >= 60 ? 'Good' :
+                           efficiency >= 40 ? 'Fair' : 'Keep Practicing';
+            effEl.textContent = `${efficiency.toFixed(0)}% — ${rating}`;
+        }
 
         const modal = document.getElementById('win-modal');
         const overlay = document.getElementById('modal-overlay');
@@ -237,6 +292,7 @@ class GameController {
             this.flippedCards.clear();
             this.renderBoard();
             this.updateStats();
+            this._startTimer();
             this.isProcessing = false;
         } catch (error) {
             showNotification('Failed to reset game', 'error');
@@ -273,6 +329,7 @@ class GameController {
             this.flippedCards.clear();
             this.renderBoard();
             this.updateStats();
+            this._startTimer();
             this.isProcessing = false;
         } catch (error) {
             showNotification('Failed to start new game', 'error');

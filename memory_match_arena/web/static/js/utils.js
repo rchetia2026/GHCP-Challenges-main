@@ -62,6 +62,14 @@ function getSymbolDisplay(symbol) {
  * @param {string} type - Type: 'success', 'error', 'info'
  */
 function showNotification(message, type = 'info') {
-    console.log(`[${type.toUpperCase()}] ${message}`);
-    // Could be enhanced with toast notifications
+    const container = document.getElementById('notification-container');
+    if (!container) {
+        console.log(`[${type.toUpperCase()}] ${message}`);
+        return;
+    }
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
 }

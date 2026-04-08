@@ -39,12 +39,15 @@ class DesktopGame:
         self.card_buttons = []  # 2D array of CardButton widgets
         self.buttons_enabled = True
         self.animation_in_progress = False
+        self.timer_seconds = 0
+        self.timer_running = False
 
         self.setup_window()
         self.create_menu_bar()
         self.create_toolbar()
         self.create_card_grid()
         self.update_grid_display()
+        self._bind_shortcuts()
 
     def setup_window(self):
         """Configure the main window."""
@@ -107,6 +110,15 @@ class DesktopGame:
         )
         self.moves_label.pack(side=tk.LEFT, padx=20)
 
+        # Timer
+        self.timer_label = tk.Label(
+            stats_frame,
+            text="Time: 00:00",
+            font=FONT_STATS,
+            bg=COLOR_BUTTON_BG,
+        )
+        self.timer_label.pack(side=tk.LEFT, padx=20)
+
         # Reset button
         reset_btn = tk.Button(
             stats_frame,
@@ -117,6 +129,47 @@ class DesktopGame:
             relief=tk.RAISED,
         )
         reset_btn.pack(side=tk.LEFT, padx=10)
+
+        self._start_timer()
+
+    def _start_timer(self):
+        """Start (or restart) the elapsed-time ticker."""
+        self.timer_seconds = 0
+        self.timer_running = True
+        self._tick_timer()
+
+    def _tick_timer(self):
+        """Recurring 1-second callback that updates the timer label."""
+        if not self.timer_running:
+            return
+        self.timer_seconds += 1
+        mins, secs = divmod(self.timer_seconds, 60)
+        self.timer_label.config(text=f"Time: {mins:02d}:{secs:02d}")
+        self.root.after(1000, self._tick_timer)
+
+    def _stop_timer(self):
+        """Stop the ticker."""
+        self.timer_running = False
+
+    def _bind_shortcuts(self):
+        """Bind keyboard shortcuts to game actions."""
+        self.root.bind('<r>', lambda e: self.reset_game())
+        self.root.bind('<R>', lambda e: self.reset_game())
+        self.root.bind('<n>', lambda e: self._prompt_new_game())
+        self.root.bind('<N>', lambda e: self._prompt_new_game())
+        self.root.bind('<Escape>', lambda e: self.root.quit())
+
+    def _prompt_new_game(self):
+        """Ask the player for a grid size and start a new game."""
+        size = simpledialog.askinteger(
+            "New Game",
+            "Choose grid size (4, 6, or 8):",
+            initialvalue=self.grid_size,
+            minvalue=4,
+            maxvalue=8,
+        )
+        if size in (4, 6, 8):
+            self.new_game(size)
 
     def create_card_grid(self):
         """Create the grid of card buttons."""
@@ -256,11 +309,17 @@ class DesktopGame:
 
     def show_win_dialog(self):
         """Show game won dialog."""
+        self._stop_timer()
         state = self.engine.get_game_state()
-        message = f"🎉 Congratulations! 🎉\n\nAll {state['total_pairs']} pairs matched!\nMoves: {state['move_count']}"
-        result = messagebox.showinfo("Game Won!", message + "\n\nClick OK to continue.")
+        mins, secs = divmod(self.timer_seconds, 60)
+        message = (
+            f"🎉 Congratulations! 🎉\n\n"
+            f"All {state['total_pairs']} pairs matched!\n"
+            f"Moves: {state['move_count']}\n"
+            f"Time:  {mins:02d}:{secs:02d}"
+        )
+        messagebox.showinfo("Game Won!", message + "\n\nClick OK to continue.")
 
-        # Ask if player wants to play again
         self.enable_all_buttons()
         self.animation_in_progress = False
 
@@ -285,6 +344,7 @@ class DesktopGame:
         self.update_stats()
         self.enable_all_buttons()
         self.animation_in_progress = False
+        self._start_timer()
 
     def new_game(self, grid_size):
         """Start a new game with different grid size."""
@@ -299,6 +359,7 @@ class DesktopGame:
             self.update_stats()
             self.enable_all_buttons()
             self.animation_in_progress = False
+            self._start_timer()
 
     def show_stats(self):
         """Show game statistics dialog."""
