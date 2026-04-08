@@ -16,6 +16,7 @@ class ConsoleGame:
         """
         self.engine = GameEngine(grid_size)
         self.grid_size = grid_size
+        self.start_time = time.time()
 
     def display_header(self):
         """Display game header."""
@@ -51,8 +52,11 @@ class ConsoleGame:
     def display_stats(self):
         """Display game statistics."""
         state = self.engine.get_game_state()
+        elapsed = int(time.time() - self.start_time)
+        mins, secs = divmod(elapsed, 60)
         print(f"Pairs matched: {state['matched_pairs']}/{state['total_pairs']}")
         print(f"Moves: {state['move_count']}")
+        print(f"Time:  {mins:02d}:{secs:02d}")
         print()
 
     def get_player_input(self):
@@ -111,7 +115,16 @@ class ConsoleGame:
         print("🎉 CONGRATULATIONS! YOU WON! 🎉".center(50))
         print("=" * 50)
         state = self.engine.get_game_state()
+        elapsed = int(time.time() - self.start_time)
+        mins, secs = divmod(elapsed, 60)
         print(f"\nAll {state['total_pairs']} pairs matched in {state['move_count']} moves!")
+        print(f"Time: {mins:02d}:{secs:02d}")
+        if state['move_count'] > 0:
+            efficiency = (state['total_pairs'] / state['move_count']) * 100
+            rating = ("Excellent" if efficiency >= 80 else
+                      "Good"      if efficiency >= 60 else
+                      "Fair"      if efficiency >= 40 else "Keep Practicing")
+            print(f"Efficiency: {efficiency:.0f}% — {rating}")
         print()
 
     def play_turn(self):
@@ -197,6 +210,7 @@ class ConsoleGame:
             again = input("\nPlay again? (yes/no): ").strip().lower()
             if again in ("yes", "y"):
                 self.engine.reset_game()
+                self.start_time = time.time()
                 self.run_game_loop()
                 break
             elif again in ("no", "n", "q"):

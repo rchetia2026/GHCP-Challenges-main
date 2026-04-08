@@ -14,11 +14,20 @@
                 <span class="stat-label">Moves:</span>
                 <span class="stat-value" id="move-count">0</span>
             </div>
+            <div class="stat-item">
+                <span class="stat-label">Time:</span>
+                <span class="stat-value" id="elapsed-timer">00:00</span>
+            </div>
         </div>
         <div class="controls">
             <button class="btn btn-small" id="reset-btn">Reset</button>
             <button class="btn btn-small" id="new-game-btn">New Game</button>
         </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div id="progress-fill"></div>
     </div>
 
     <div class="game-board" id="game-board">
@@ -33,6 +42,8 @@
             <div class="win-stats">
                 <p><strong>Moves:</strong> <span id="win-moves">0</span></p>
                 <p><strong>Grid Size:</strong> <span id="win-grid">4×4</span></p>
+                <p><strong>Time:</strong> <span id="win-time">00:00</span></p>
+                <p><strong>Efficiency:</strong> <span id="win-efficiency">-</span></p>
             </div>
             <div class="modal-buttons">
                 <button class="btn btn-primary" id="play-again-btn">Play Again</button>
@@ -63,6 +74,13 @@
         document.getElementById('reset-btn').addEventListener('click', () => gameController.reset());
         document.getElementById('new-game-btn').addEventListener('click', () => gameController.showGameSizeSelector());
         document.getElementById('play-again-btn').addEventListener('click', () => gameController.reset());
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'r' || e.key === 'R')      gameController.reset();
+            else if (e.key === 'Escape')              gameController.hideWinDialog();
+            else if (e.key === 'n' || e.key === 'N') gameController.showGameSizeSelector();
+        });
     });
 </script>
 {% endblock %}
